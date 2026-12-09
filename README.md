@@ -15,3 +15,6 @@ Static portfolio site (HTML, CSS, JavaScript) hosted on GitHub Pages.
 - `assets/`: images
 
 Game controls: Z punch, X barrage, C Time Stop. All game visuals are original CSS shapes.
+
+## Credits
+The World sprite frames in `assets/world/` come from Capcom's *JoJo's Bizarre Adventure* arcade game (community sprite rip). They are used as a fan homage and are not my own artwork. Everything else (code, enemies, backgrounds, layout) is original.

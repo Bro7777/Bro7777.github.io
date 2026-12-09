@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const rounds = CV.rounds, PMAX = 100, HUES = ["#5b2a86", "#2a5ba8", "#a8203c"];
-  let i = 0, eHP = 1, eMax = 1, pHP = PMAX, busy = true, frozen = false, timer, cd = { x: 0, c: 0 };
+  let combo = 0, last = 0, i = 0, eHP = 1, eMax = 1, pHP = PMAX, busy = true, frozen = false, timer, cd = { x: 0, c: 0 };
 
   const bars = () => { $("pbar").style.width = pHP / PMAX * 100 + "%"; $("ebar").style.width = eHP / eMax * 100 + "%"; };
   const anim = (el, cls, ms) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
@@ -39,6 +39,8 @@
   function hit(n, word) {
     if (busy) return;
     eHP = Math.max(0, eHP - n); anim($("enemy"), "hurt", 180); say(word);
+    combo = Date.now() - last < 1200 ? combo + 1 : 1; last = Date.now();
+    if (combo >= 3) { const c = $("combo"); c.textContent = combo + " HITS"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); }
     bars(); Shatter.update(1 - eHP / eMax);
     if (eHP === 0) win();
   }
@@ -47,16 +49,16 @@
     setTimeout(() => $("enemy").classList.add("flee"), 600);
     setTimeout(() => i < rounds.length - 1 ? begin(i + 1) : showCV(), 3000);
   }
-  function punch() { if (busy) return; anim($("stand"), "punch", 160); hit(6, "ORA!"); }
+  function punch() { if (busy) return; Sprite.play("punch"); anim($("stand"), "punch", 160); hit(6, "ORA!"); }
   function barrage() {
     if (Date.now() < cd.x || busy) return; cd.x = Date.now() + 1500;
-    anim($("stand"), "punch", 600); anim($("bx"), "cool", 1500);
+    Sprite.play("barrage"); anim($("bx"), "cool", 1500);
     for (let k = 0; k < 6; k++) setTimeout(() => hit(3, "ORA!"), k * 90);
   }
   function stopTime() {
     if (Date.now() < cd.c || busy) return; cd.c = Date.now() + 8000;
-    frozen = true; $("stage").classList.add("stopped"); say("ZA WARUDO!", "good"); anim($("bc"), "cool", 8000);
-    setTimeout(() => { frozen = false; $("stage").classList.remove("stopped"); say("Time moves again", "good"); }, 3000);
+    frozen = true; Sprite.play("stop"); $("stage").classList.add("stopped"); say("ZA WARUDO!", "good"); anim($("bc"), "cool", 8000);
+    setTimeout(() => { frozen = false; Sprite.play("idle"); $("stage").classList.remove("stopped"); say("Time moves again", "good"); }, 3000);
   }
   function showCV() {
     clearInterval(timer); $("stage").hidden = true;
@@ -72,5 +74,5 @@
     const k = e.key.toLowerCase();
     if (k === "z") punch(); else if (k === "x") barrage(); else if (k === "c") stopTime();
   });
-  load(0);
+  load(0); Sprite.play("idle");
 })();
