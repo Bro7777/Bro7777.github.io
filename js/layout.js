@@ -5,7 +5,7 @@ const GH = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" 
 const here = location.pathname.split("/").pop() || "index.html";
 document.getElementById("site-header").innerHTML =
   '<nav class="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b-4 border-gold bg-night/90 px-6 py-3 backdrop-blur">' +
-  '<a href="index.html" class="font-display text-4xl tracking-wider text-gold drop-shadow-[2px_2px_0_#c8203f]">Aydin M.</a>' +
+  '<a href="index.html" class="font-display text-4xl tracking-wider text-gold drop-shadow-[2px_2px_0_#c8203f]">Oghuz H.</a>' +
   '<ul class="flex flex-wrap items-center gap-x-6 gap-y-1 font-display text-2xl tracking-wider">' +
   PAGES.map(([h, t]) => '<li><a href="' + h + '" class="border-b-4 pb-0.5 transition hover:text-gold ' +
     (h === here ? 'border-gold text-gold" aria-current="page"' : 'border-transparent"') + ">" + t + "</a></li>").join("") +

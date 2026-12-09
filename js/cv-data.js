@@ -1,23 +1,23 @@
-// SAMPLE CONTENT: replace every detail below with your own real information.
+// CV content shown in the game. Source: my resume.
 const CV = {
-  name: "Aydin Mammadov",
-  tagline: "First-year IS student in Baku who builds small robots and breaks them on purpose to see how they work.",
+  name: "OGHUZ HASANLI",
+  tagline: "First-year IT student in Baku. Informatics olympiad competitor, co-founder of Olimpedia, and a volunteer who teaches kids to code.",
   rounds: [
     { enemy: "Silver Chariot", hp: 60, rate: 2800, dmg: 5, title: "Education",
-      html: "<li><b>BSc, Information Systems</b> (2026 to 2030), ADA University, Baku</li>" +
-            "<li><b>High school diploma</b>, Baku Oxford School, 2026. Graduated with honors; strongest subjects were math and physics</li>" +
-            "<li><b>Favorite courses:</b> Principles of Information Systems (SITE 1101), Calculus I</li>" +
-            "<li><b>Certificate:</b> CS50x online course, completed 2025</li>" },
+      html: "<li><b>ADA University</b>, BS in Information Technology, Sep 2026 to Jun 2030</li>" +
+            "<li><b>TDV Baku Turkish Lyceum</b>, 2020 to 2026. GPA 5.0 / 5.0, Special High School Diploma (Gold Medal)</li>" +
+            "<li><b>Honor Certificate</b> (Təqdirname) awarded every year for academic performance</li>" +
+            "<li><b>Golden Badge</b> for Special Achievements in Education, 2026</li>" },
     { enemy: "Star Platinum", hp: 90, rate: 2400, dmg: 6, title: "Skills & Projects",
-      html: "<li><b>Project 1:</b> Personal bio page. First time using HTML and CSS; I rebuilt the layout three times until it worked on a phone</li>" +
-            "<li><b>Project 2, Hour of Code:</b> Built a short maze game in Scratch and walked 20 classmates through it</li>" +
-            "<li><b>Project 3, Robotics:</b> Line-following robot on Arduino. It kept spinning in circles until I found a swapped sensor wire</li>" +
-            "<li><b>Skills:</b> HTML, CSS, JavaScript (beginner), Python (comfortable), Git basics, Arduino C++</li>" },
+      html: "<li><b>Line-following and drawing robot:</b> LEGO EV3, gyro sensor, MakeCode (SITE 1101)</li>" +
+            "<li><b>Transistor logic gates:</b> NOT, AND and OR built on a breadboard with PN2222 transistors</li>" +
+            "<li><b>Olimpedia:</b> co-founder and developer of an olympiad results archive (Django, Next.js)</li>" +
+            "<li><b>Skills:</b> Python, C++, Java, SQL, HTML, CSS, Django</li>" },
     { enemy: "Magician's Red", hp: 120, rate: 2000, dmg: 7, title: "Activities & Contact",
-      html: "<li><b>Chess club:</b> member since 2022, runs the Friday blitz tournament</li>" +
-            "<li><b>Volunteer:</b> taught basic computer skills to seniors at a local community center (2024)</li>" +
-            "<li><b>Competition:</b> Top 10, school robotics showcase 2025</li>" +
-            "<li><b>Languages:</b> Azerbaijani (native), English (fluent), Russian (intermediate)</li>" +
+      html: "<li><b>Olympiads:</b> NOI Bronze 2025, APIO participant 2024, Azercell Cup Silver 2023, National Physics Competition Gold 2022</li>" +
+            "<li><b>Community Manager,</b> &quot;Olimpiadaçılara Dəstək&quot; since Oct 2025</li>" +
+            "<li><b>Co-organizer,</b> Hour of Code at Kalbajar District Secondary School No. 37, Nov 2026</li>" +
+            "<li><b>Languages:</b> Azerbaijani (native), English (C1), Turkish (fluent)</li>" +
             "<li><b>Find me:</b> <a href='https://github.com/your-username'>github.com/your-username</a></li>" }
   ]
 };
