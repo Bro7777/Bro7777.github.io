@@ -4,6 +4,7 @@
   const stage = $("stage"), stand = $("stand"), enemy = $("enemy");
   const ICON = ["book", "gear", "star"], PREF = [330, 300, 430];
   const ABIL = ["Armor Off: speeds itself up", "The World: freezes you", "Red Bind and Crossfire Hurricane"];
+  let autoMove = null;
   let Foe, i = 0, eHP = 1, eMax = 1, pHP = PMAX, busy = true, W = 1000, U = 1, lt = 0, gt = 0;
   let px = 0, ex = 0, jumping = false, blocking = false, wasB = false, frozenP = false, rooted = false, stopped = false;
   let acts = [], acting = false, winding = false, wait = 1000, fast = false, dashV = 0, dashT = 0, shots = [];
@@ -17,6 +18,27 @@
   const pLater = (fn, ms) => { const id = setTimeout(fn, ms); pTimers.push(id); return id; };
   const clearPTimers = () => { pTimers.forEach(clearTimeout); pTimers = []; clearTimeout(stopT); barraging = supering = false; };
   function spark(cls) { const s = document.createElement("div"); s.className = "spark " + (cls || ""); s.style.left = (cls ? pc() + 60 * U : ec() - 40 * U) + "px"; s.style.bottom = "calc(12% + " + (140 * U) + "px)"; $("fx").appendChild(s); setTimeout(() => s.remove(), 260); }
+  // sound effects (played only from key presses, so browsers allow them)
+  const SFX = { stop: new Audio("assets/audio/zawarudo.mp3"), muda: new Audio("assets/audio/muda.mp3"),
+    spPunch: new Audio("assets/audio/sp_punch.mp3"), spOra: new Audio("assets/audio/sp_ora.mp3"), spFinger: new Audio("assets/audio/sp_finger.mp3"), spStop: new Audio("assets/audio/sp_timestop.mp3"),
+    wPunch: new Audio("assets/audio/w_punch.mp3"), wKnife: new Audio("assets/audio/w_knife.mp3"), scSwing: new Audio("assets/audio/sc_swing.mp3"), scCharge: new Audio("assets/audio/sc_charge.mp3"),
+    mrPalm: new Audio("assets/audio/mr_palm.mp3"), mrCry: new Audio("assets/audio/mr_cry.mp3"), mrFire: new Audio("assets/audio/mr_crossfire.mp3"), mrBind: new Audio("assets/audio/mr_bind.mp3") };
+  SFX.stop.volume = 0.55; Object.values(SFX).forEach(a => { a.preload = "auto"; });
+  let muted = false;
+  // background music: Polnareff (round 1), Jotaro (round 2), Avdol (round 3); kept quiet so the sound effects stay clear
+  const BGM_VOL = 0.14;
+  const BGM = ["polnareff", "jotaro", "avdol"].map(n => { const a = new Audio("assets/audio/bgm_" + n + ".mp3"); a.loop = true; a.volume = BGM_VOL; a.preload = "none"; return a; });
+  let bgmOn = -1;
+  function bgm(n) {
+    BGM.forEach((a, k) => { if (k !== n) a.pause(); });
+    bgmOn = n; if (n < 0 || muted) return;
+    const a = BGM[n]; if (!a.paused) return;
+    a.currentTime = 0; try { a.play().catch(() => {}); } catch (e) { /* audio unavailable */ }
+  }
+  function sfx(n) { if (muted) return; const a = SFX[n]; try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) { /* audio unavailable */ } }
+  const stopFoeSfx = () => ["spPunch", "spOra", "spFinger", "spStop", "scSwing", "scCharge", "mrPalm", "mrCry", "mrFire", "mrBind"].forEach(n => SFX[n].pause());
+  function toggleMute() { muted = !muted; Object.values(SFX).forEach(a => { if (muted) a.pause(); });
+    if (muted) BGM.forEach(a => a.pause()); else if (bgmOn >= 0) BGM[bgmOn].play().catch(() => {}); $("bm").textContent = "M Sound " + (muted ? "off" : "on"); }
   function gearsFx() { const g = document.createElement("img"); g.src = "assets/world/time_gears.png"; g.className = "time-gears"; g.style.left = pc() + "px"; g.style.bottom = "calc(12% + " + (120 * U) + "px)"; $("fx").appendChild(g); setTimeout(() => g.remove(), 750); }
   const clearKnives = () => { knives.forEach(k => k.el.remove()); knives = []; };
   const bars = () => { $("pbar").style.width = Math.max(0, pHP) / PMAX * 100 + "%"; $("ebar").style.width = eHP / eMax * 100 + "%"; };
@@ -33,7 +55,7 @@
   function clearFoe() {
     acts = []; acting = winding = false; dashT = 0; fast = false; rooted = false; frozenP = false;
     enemy.classList.remove("charge", "fast", "strike"); stage.classList.remove("foestop");
-    shots.forEach(s => s.el.remove()); shots = [];
+    shots.forEach(s => s.el.remove()); shots = []; stopFoeSfx();
   }
 
   // ---------- enemy moves ----------
@@ -63,29 +85,29 @@
   };
   const M = [
     [ // Silver Chariot
-      { name: "Rapier Thrust", w: 4, min: 0, max: 480, wind: 420, run() { atk("thrust"); dash(toward(), 160); sched(160, () => strike(7, 330)); endMove(520); } },
-      { name: "Rapier Flurry", w: 3, min: 0, max: 360, wind: 380, run() { atk("flurry"); for (let k = 0; k < 5; k++) sched(k * 110, () => { anim(enemy, "strike", 90); strike(3, 380); }); endMove(1000); } },
-      { name: "Armor Off", w: 2, min: 0, max: 9999, wind: 650, cd: 14000, run() { Foe.play("armor", true); fast = true; enemy.classList.add("fast"); say("Speed up!", "good"); sched(7000, () => { fast = false; enemy.classList.remove("fast"); }); endMove(450); } },
+      { name: "Rapier Thrust", w: 4, min: 0, max: 480, wind: 420, run() { atk("thrust"); sfx("scSwing"); dash(toward(), 160); sched(160, () => strike(7, 330)); endMove(520); } },
+      { name: "Rapier Flurry", w: 3, min: 0, max: 360, wind: 380, run() { atk("flurry"); for (let k = 0; k < 5; k++) sched(k * 110, () => { sfx("scSwing"); anim(enemy, "strike", 90); strike(3, 380); }); endMove(1000); } },
+      { name: "Armor Off", w: 2, min: 0, max: 9999, wind: 650, cd: 14000, run() { Foe.play("armor", true); sfx("scCharge"); fast = true; enemy.classList.add("fast"); say("Speed up!", "good"); sched(7000, () => { fast = false; enemy.classList.remove("fast"); }); endMove(450); } },
       { name: "Back Hop", w: 2, min: 0, max: 240, wind: 150, quiet: 1, run() { dash(260, 260); endMove(300); } }
     ],
     [ // Star Platinum
-      { name: "Star Punch", w: 4, min: 0, max: 430, wind: 380, run() { atk("punch"); dash(toward(), 150); sched(150, () => strike(9, 330)); endMove(550); } },
-      { name: "ORA ORA ORA", w: 3, min: 0, max: 360, wind: 520, run() { atk("barrage"); for (let k = 0; k < 8; k++) sched(k * 85, () => { anim(enemy, "strike", 90); strike(2, 380); }); endMove(1100); } },
-      { name: "Star Finger", w: 3, min: 380, max: 9999, wind: 650, run() { atk("finger"); sched(120, () => { beam(); strike(9, 99999); }); endMove(700); } },
+      { name: "Star Punch", w: 4, min: 0, max: 430, wind: 380, run() { atk("punch"); sfx("spPunch"); dash(toward(), 150); sched(150, () => strike(9, 330)); endMove(550); } },
+      { name: "ORA ORA ORA", w: 3, min: 0, max: 360, wind: 520, run() { atk("barrage"); sfx("spOra"); for (let k = 0; k < 8; k++) sched(k * 85, () => { anim(enemy, "strike", 90); strike(2, 380); }); endMove(1100); } },
+      { name: "Star Finger", w: 3, min: 380, max: 9999, wind: 650, run() { atk("finger"); sfx("spFinger"); sched(120, () => { beam(); strike(9, 99999); }); endMove(700); } },
       { name: "ZA WARUDO", w: 2, min: 0, max: 9999, wind: 900, cd: 13000, run() {
-          stage.classList.add("foestop"); frozenP = true; Foe.play("stop", true);
+          stage.classList.add("foestop"); frozenP = true; Foe.play("stop", true); sfx("spStop");
           sched(900, () => dash(toward(), 120));
-          sched(1040, () => atk("barrage"));
+          sched(1040, () => { atk("barrage"); sfx("spOra"); });
           for (let k = 0; k < 3; k++) sched(1050 + k * 130, () => { anim(enemy, "strike", 100); strike(4, 400, { unb: 1, air: 1 }); });
           sched(1700, () => { frozenP = false; stage.classList.remove("foestop"); Foe.play("idle", true); say("Time resumes", "good"); });
           endMove(2400); } }
     ],
     [ // Magician's Red
-      { name: "Fire Palm", w: 3, min: 0, max: 300, wind: 350, run() { atk("palm"); sched(120, () => strike(7, 340)); endMove(500); } },
-      { name: "Flame Dash", w: 3, min: 300, max: 9999, wind: 520, run() { dash(toward(), 380); sched(260, () => strike(9, 330)); endMove(900); } },
-      { name: "Crossfire Hurricane", w: 4, min: 250, max: 9999, wind: 480, run() { atk("hurricane"); for (let k = 0; k < 3; k++) sched(k * 320, () => shoot(5)); endMove(1300); } },
+      { name: "Fire Palm", w: 3, min: 0, max: 300, wind: 350, run() { atk("palm"); sfx("mrPalm"); sched(120, () => strike(7, 340)); endMove(500); } },
+      { name: "Flame Dash", w: 3, min: 300, max: 9999, wind: 520, run() { sfx("mrCry"); dash(toward(), 380); sched(260, () => strike(9, 330)); endMove(900); } },
+      { name: "Crossfire Hurricane", w: 4, min: 250, max: 9999, wind: 480, run() { atk("hurricane"); for (let k = 0; k < 3; k++) sched(k * 320, () => { sfx("mrFire"); shoot(5); }); endMove(1300); } },
       { name: "Red Bind", w: 2, min: 0, max: 600, wind: 720, cd: 11000, run() {
-          atk("bind"); beam("#ff5a2a");
+          atk("bind"); sfx("mrBind"); beam("#ff5a2a");
           if (!jumping) {
             if (blocking) say("BLOCKED", "good");
             else { rooted = true; say("BOUND!", "warn"); for (let k = 0; k < 3; k++) sched(300 + k * 500, () => hurtP(3, { unb: 1, air: 1 })); sched(1300, () => { rooted = false; }); }
@@ -171,7 +193,8 @@
     px = W * 0.05; ex = W - ew() - W * 0.05;
   }
   function begin(n) {
-    load(n); busy = true; banner("ROUND " + (n + 1));
+    $("tbc").hidden = true; autoMove = null;
+    load(n); busy = true; bgm(n); banner("ROUND " + (n + 1));
     setTimeout(() => banner("FIGHT!"), 1000);
     setTimeout(() => { busy = false; wait = 1200; tleft = 99; }, 1700);
   }
@@ -182,10 +205,10 @@
     if (hasKO) Foe.play("ko", true);
     setTimeout(() => { slow = 1; banner(hitsTaken === 0 ? "PERFECT!" : "YOU WIN"); }, 1500);
     if (!hasKO) setTimeout(() => enemy.classList.add("flee"), 1900);
-    setTimeout(() => i < rounds.length - 1 ? begin(i + 1) : showCV(), 4200);
+    setTimeout(() => { autoMove = W * 0.05; }, 2600);     // The World returns to the left side, then the button appears
   }
   function showCV() {
-    busy = true; clearPTimers(); stage.hidden = true;
+    busy = true; clearPTimers(); autoMove = null; $("tbc").hidden = true; stage.hidden = true;
     const cv = $("cv"); cv.hidden = false;
     cv.innerHTML = "<div class='wrap'><p class='clear'>QUEST COMPLETE!</p><h1>" + CV.name + "</h1><p class='tag'>" + CV.tagline + "</p><div class='grid'>" +
       rounds.map((r, k) => "<section class='px-box'><img class='px-icon' src='assets/px/icon_" + ICON[k] + ".png' alt=''><h2>" + r.title + "</h2><ul>" + r.html + "</ul></section>").join("") +
@@ -197,32 +220,32 @@
   function punch() {
     if (!can() || Date.now() < cdP) return;
     cdP = Date.now() + 280;
-    Sprite.play("punch", true);
+    Sprite.play("punch", true); sfx("wPunch");
     anim(stand, "punch", 160);
-    pLater(() => hitE(6, "ORA!", 300), 65);
+    pLater(() => hitE(6, "MUDA!", 300), 65);
   }
   function barrage() {
     if (!can() || Date.now() < cdX) return;
     cdX = Date.now() + 1500; barraging = true;
-    Sprite.play("barrage", true); anim($("bx"), "cool", 1500);
-    for (let k = 0; k < 6; k++) pLater(() => hitE(3, "ORA!", 360), k * 90);
+    Sprite.play("barrage", true); sfx("muda"); anim($("bx"), "cool", 1500);
+    for (let k = 0; k < 6; k++) pLater(() => hitE(3, "MUDA!", 360), k * 90);
     pLater(() => { barraging = false; }, 540);
   }
   function stopTime() {
     if (!can() || Date.now() < cdC) return; cdC = Date.now() + 8000;
-    stopped = true; Sprite.play("stop", true); gearsFx(); stage.classList.add("stopped"); say("ZA WARUDO!", "good"); anim($("bc"), "cool", 8000);
+    stopped = true; Sprite.play("stop", true); sfx("stop"); gearsFx(); stage.classList.add("stopped"); say("ZA WARUDO!", "good"); anim($("bc"), "cool", 8000);
     stopT = setTimeout(() => { stopped = false; Sprite.play("idle", true); stage.classList.remove("stopped"); say("Time moves again", "good"); }, 3000);
   }
   function knife() {
     if (busy || frozenP || supering || barraging || Date.now() < cdK) return; cdK = Date.now() + 800;
-    Sprite.play("heavy", true); say("KNIFE!", "good");
+    Sprite.play("heavy", true); sfx("wKnife"); say("KNIFE!", "good");
     const el = document.createElement("img"); el.src = "assets/px/knife.png"; el.className = "knife"; el.style.bottom = "calc(12% + " + 130 * U + "px)";
     $("fx").appendChild(el); knives.push({ el, x: px + stand.offsetWidth * 0.8, v: 1100 * U });
   }
   function superMove() {
     if (!can() || pw < 100) return; pw -= 100; pwBar(); supering = stopped = true; clearTimeout(stopT);
-    Sprite.play("stop", true); gearsFx(); stage.classList.add("stopped", "superfx"); banner("THE WORLD!"); say("ZA WARUDO!!", "good");
-    pLater(() => { px = ec() - 150 * U - stand.offsetWidth * 0.4; Sprite.play("barrage", true); for (let k = 0; k < 14; k++) pLater(() => hitE(4, "ORA!", 99999), k * 80); }, 900);
+    Sprite.play("stop", true); sfx("stop"); gearsFx(); stage.classList.add("stopped", "superfx"); banner("THE WORLD!"); say("ZA WARUDO!!", "good");
+    pLater(() => { px = ec() - 150 * U - stand.offsetWidth * 0.4; Sprite.play("barrage", true); sfx("muda"); for (let k = 0; k < 14; k++) pLater(() => hitE(4, "MUDA!", 99999), k * 80); }, 900);
     pLater(() => { stopped = supering = false; Sprite.play("idle", true); stage.classList.remove("stopped", "superfx"); say("Time moves again", "good"); }, 900 + 14 * 80 + 500);
   }
   function dashP(dir) {
@@ -275,6 +298,11 @@
         });
       }
     }
+    if (autoMove !== null) {
+      const d = autoMove - px, step = 420 * U * dt;
+      if (Math.abs(d) <= step) { px = autoMove; autoMove = null; Sprite.play("idle", true); $("tbc").hidden = false; }
+      else { px += Math.sign(d) * step; Sprite.play("walk"); }
+    }
     px = Math.max(10, Math.min(px, W - stand.offsetWidth * 0.6));
     ex = Math.max(pc() + 90 * U - ew() * 0.5, Math.min(ex, W - ew() - 10));
     stand.style.left = px + "px"; enemy.style.left = ex + "px"; enemy.style.right = "auto";
@@ -285,7 +313,8 @@
   }
 
   // ---------- input ----------
-  $("bk").onclick = knife; $("bs").onclick = superMove; $("bz").onclick = punch; $("bx").onclick = barrage; $("bc").onclick = stopTime; $("skip").onclick = showCV;
+  $("bk").onclick = knife; $("bs").onclick = superMove; $("bz").onclick = punch; $("bx").onclick = barrage; $("bc").onclick = stopTime; $("skip").onclick = showCV; $("bm").onclick = toggleMute;
+  $("tbc").onclick = () => { $("tbc").hidden = true; if (i < rounds.length - 1) begin(i + 1); else showCV(); };
   $("start").onclick = () => { $("intro").hidden = true; begin(0); };
   addEventListener("resize", measure);
   addEventListener("keydown", e => {
@@ -293,6 +322,7 @@
     if (k.startsWith("arrow") || k === " ") e.preventDefault();
     keys[k] = true;
     if (e.repeat) return;
+    if (k === "m") { toggleMute(); return; }
     if (k.length === 1 && "sdzx".includes(k)) { buf.push({ k, t: performance.now() }); if (buf.length > 8) buf.shift(); }
     const dirk = k === "a" || k === "arrowleft" ? -1 : k === "d" || k === "arrowright" ? 1 : 0;
     if (dirk) { const n = performance.now(); if (tap[k] && n - tap[k] < 250) dashP(dirk); tap[k] = n; }

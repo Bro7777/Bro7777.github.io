@@ -124,3 +124,10 @@ kbd { font-size:1.1rem; padding:.1rem .6rem; border:2px solid var(--gold); borde
 /* Time Stop gears effect */
 .time-gears { position:absolute; width:280px; margin-left:-140px; image-rendering:pixelated; pointer-events:none; z-index:4; animation:gears .75s ease-out forwards; }
 @keyframes gears { 0% { transform:scale(.4) rotate(0deg); opacity:0; } 30% { opacity:.95; } 100% { transform:scale(1.6) rotate(45deg); opacity:0; } }
+
+/* "To Be Continued" button: appears bottom right after each round and starts the next one */
+#tbc { position:absolute; right:1.2rem; bottom:6.2rem; z-index:8; width:min(48vw,360px); padding:0; border:0; background:none; box-shadow:none; transform:none; cursor:pointer; animation:tbcIn .5s ease-out; }
+#tbc[hidden] { display:none; }
+#tbc img { display:block; width:100%; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #f2c230aa); transition:transform .15s, filter .15s; }
+#tbc:hover img, #tbc:focus-visible img { transform:scale(1.06); filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px #f2c230); }
+@keyframes tbcIn { from { transform:translateX(120%); opacity:0; } to { transform:none; opacity:1; } }
