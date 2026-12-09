@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const rounds = CV.rounds, PMAX = 100, keys = {};
   const stage = $("stage"), stand = $("stand"), enemy = $("enemy");
-  const PREF = [330, 300, 430];
+  const ICON = ["book", "gear", "star"], PREF = [330, 300, 430];
   const ABIL = ["Armor Off: speeds itself up", "The World: freezes you", "Red Bind and Crossfire Hurricane"];
   let Foe, i = 0, eHP = 1, eMax = 1, pHP = PMAX, busy = true, W = 1000, U = 1, lt = 0, gt = 0;
   let px = 0, ex = 0, jumping = false, blocking = false, wasB = false, frozenP = false, rooted = false, stopped = false;
@@ -132,7 +132,7 @@
     $("enemy").className = "actor";
     if (Foe) Foe.stop();
     Foe = makeSprite("enemy", ENEMIES[n].folder, ENEMIES[n].defs); Foe.play("idle");
-    $("teaser").innerHTML = "<h2>" + r.title + "</h2><ul>" + r.html + "</ul>";
+    $("teaser").innerHTML = "<div class='px-box'><img class='px-icon' src='assets/px/icon_" + ICON[n] + ".png' alt=''><h2>" + r.title + "</h2><ul>" + r.html + "</ul></div>";
     Shatter.init($("shards"), "bg" + (n + 1)); bars();
     W = stage.clientWidth; U = (stand.offsetHeight || 340) / 340;
     px = W * 0.05; ex = W - ew() - W * 0.05;
@@ -149,9 +149,9 @@
   function showCV() {
     busy = true; stage.hidden = true;
     const cv = $("cv"); cv.hidden = false;
-    cv.innerHTML = "<h1>" + CV.name + "</h1><p class='tag'>" + CV.tagline + "</p><div class='grid'>" +
-      rounds.map(r => "<section><h2>" + r.title + "</h2><ul>" + r.html + "</ul></section>").join("") +
-      "</div><p><a class='b' href='index.html'>Back to site</a> <a class='b' href='game.html'>Fight again</a></p>";
+    cv.innerHTML = "<div class='wrap'><p class='clear'>QUEST COMPLETE!</p><h1>" + CV.name + "</h1><p class='tag'>" + CV.tagline + "</p><div class='grid'>" +
+      rounds.map((r, k) => "<section class='px-box'><img class='px-icon' src='assets/px/icon_" + ICON[k] + ".png' alt=''><h2>" + r.title + "</h2><ul>" + r.html + "</ul></section>").join("") +
+      "</div><p class='links'><a class='b' href='index.html'>Back to site</a><a class='b' href='game.html'>Fight again</a></p></div>";
   }
 
   // ---------- player actions ----------
