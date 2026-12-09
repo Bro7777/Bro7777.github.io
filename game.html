@@ -12,10 +12,18 @@
   <section id="teaser" aria-live="polite"></section>
   <div id="shards" aria-hidden="true"></div>
   <div id="hud">
-    <div class="bar"><span>THE WORLD</span><i><b id="pbar"></b></i></div>
-    <div id="round"></div>
-    <div class="bar r"><span id="ename">...</span><i><b id="ebar"></b></i></div>
+    <div class="side">
+      <img class="face" src="assets/px/face_world.png" alt="">
+      <div class="meta"><span class="nm">THE WORLD</span><i class="hp"><b id="pbar"></b></i><span id="pwins" class="wins"></span></div>
+    </div>
+    <div id="mid"><div id="timer">99</div><div id="round">ROUND 1</div></div>
+    <div class="side r">
+      <img class="face" id="eface" src="assets/px/face_silver.png" alt="">
+      <div class="meta"><span class="nm" id="ename"></span><i class="hp"><b id="ebar"></b></i><small id="eabil"></small></div>
+    </div>
   </div>
+  <div id="power"><span>STAND POWER</span><div class="pw"><i><b></b></i><i><b></b></i><i><b></b></i></div><em id="lvl">0</em></div>
+  <div id="sh1" class="shadow"></div><div id="sh2" class="shadow"></div>
   <div id="banner"></div>
   <div id="combo"></div>
 
@@ -26,6 +34,8 @@
 
   <div id="controls">
     <span id="pad"><button data-k="a">&#9664;</button><button data-k="d">&#9654;</button><button data-k="w">Jump</button><button data-k="s">Block</button></span>
+    <button id="bk">&#8595;&#8594;Z Knife</button>
+    <button id="bs">V Super</button>
     <button id="bz">Z Punch</button>
     <button id="bx">X Barrage</button>
     <button id="bc">C Time Stop</button>
@@ -38,6 +48,7 @@
     <p>Three enemies stand between you and my CV. Shatter the wall behind each one with your stand, <b>The World</b>.</p>
     <p class="keys"><kbd>A</kbd><kbd>D</kbd> move &nbsp; <kbd>W</kbd> jump &nbsp; <kbd>S</kbd> hold to block</p>
     <p class="keys"><kbd>Z</kbd> punch &nbsp; <kbd>X</kbd> barrage &nbsp; <kbd>C</kbd> time stop</p>
+    <p class="keys"><kbd>&#8595;</kbd><kbd>&#8594;</kbd>+<kbd>Z</kbd> knife &nbsp; <kbd>V</kbd> super (costs 1 power bar) &nbsp; double-tap <kbd>A</kbd>/<kbd>D</kbd> dash</p>
     <p>Each enemy has its own moves and a special ability. Hit them while they charge to land a counter, jump over projectiles, and block to take less damage.</p>
     <button id="start">Begin the fight</button>
     <p class="credit">Stand sprites: Capcom, <i>JoJo's Bizarre Adventure</i> arcade game and the enemy stands Silver Chariot, Star Platinum and Magician's Red (fan homage, not my own artwork).</p>

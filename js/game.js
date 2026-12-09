@@ -7,10 +7,14 @@
   let Foe, i = 0, eHP = 1, eMax = 1, pHP = PMAX, busy = true, W = 1000, U = 1, lt = 0, gt = 0;
   let px = 0, ex = 0, jumping = false, blocking = false, wasB = false, frozenP = false, rooted = false, stopped = false;
   let acts = [], acting = false, winding = false, wait = 1000, fast = false, dashV = 0, dashT = 0, shots = [];
-  let combo = 0, last = 0, cdP = 0, cdX = 0, cdC = 0;
+  let combo = 0, comboDmg = 0, last = 0, cdP = 0, cdX = 0, cdC = 0;
+  let pw = 0, supering = false, stopT, hitstop = 0, slow = 1, tleft = 99, hitsTaken = 0, stunT = 0, knives = [], buf = [], tap = {}, pdash = 0, pdir = 0, cdK = 0, cdD = 0;
 
   const ew = () => enemy.offsetWidth || 320 * U;
   const pc = () => px + stand.offsetWidth * 0.4, ec = () => ex + ew() * 0.5, dist = () => ec() - pc();
+  const pwBar = () => { document.querySelectorAll(".pw i").forEach((s, k) => { const v = Math.max(0, Math.min(100, pw - 100 * k)); s.firstChild.style.width = v + "%"; s.classList.toggle("full", v >= 100); }); $("lvl").textContent = Math.floor(pw / 100); };
+  function spark(cls) { const s = document.createElement("div"); s.className = "spark " + (cls || ""); s.style.left = (cls ? pc() + 60 * U : ec() - 40 * U) + "px"; s.style.bottom = "calc(12% + " + (140 * U) + "px)"; $("fx").appendChild(s); setTimeout(() => s.remove(), 260); }
+  const clearKnives = () => { knives.forEach(k => k.el.remove()); knives = []; };
   const bars = () => { $("pbar").style.width = Math.max(0, pHP) / PMAX * 100 + "%"; $("ebar").style.width = eHP / eMax * 100 + "%"; };
   const anim = (el, cls, ms) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
   const sched = (ms, fn) => acts.push({ at: gt + ms, fn });
@@ -104,21 +108,23 @@
   function hurtP(d, o = {}) {
     if (busy) return;
     d = Math.round(d * rounds[i].dmg / 6);
-    if (blocking && !o.unb) { d = Math.max(1, Math.round(d * 0.2)); say("BLOCKED", "good"); anim(stand, "blocked", 200); px -= 14 * U; }
-    else { anim(stand, "hurt", 300); anim(stage, "shake", 250); say("-" + d, "dmg"); px -= 26 * U; }
+    if (blocking && !o.unb) { d = Math.max(1, Math.round(d * 0.2)); say("BLOCKED", "good"); anim(stand, "blocked", 200); px -= 14 * U; spark("blue"); }
+    else { anim(stand, "hurt", 300); anim(stage, "shake", 250); say("-" + d, "dmg"); px -= 26 * U; spark("red"); hitsTaken++; hitstop = 0.05; }
+    pw = Math.min(300, pw + d * 1.2); pwBar();
     pHP -= d; bars(); if (pHP <= 0) ko();
   }
-  function ko() {
-    pHP = PMAX; eHP = Math.min(eMax, eHP + eMax * 0.25); clearFoe(); wait = 1800; acting = false;
-    px = W * 0.05; ex = W - ew() - W * 0.05; say("K.O.! Try again", "good"); bars(); Shatter.update(1 - eHP / eMax);
+  function ko(msg) {
+    clearKnives(); tleft = 99; pHP = PMAX; eHP = Math.min(eMax, eHP + eMax * 0.25); clearFoe(); wait = 1800; acting = false;
+    px = W * 0.05; ex = W - ew() - W * 0.05; say(msg || "K.O.! Try again", "good"); bars(); Shatter.update(1 - eHP / eMax);
   }
   function hitE(n, word, reach) {
     if (busy) return;
     if (Math.abs(dist()) > reach * U) { say("miss", "miss"); return; }
     if (winding) { clearFoe(); wait = 900; n = Math.round(n * 1.5); say("COUNTER!", "good"); }
-    eHP = Math.max(0, eHP - n); anim(enemy, "hurt", 180); say(word); ex += 10 * U;
-    combo = Date.now() - last < 1200 ? combo + 1 : 1; last = Date.now();
-    if (combo >= 3) { const c = $("combo"); c.textContent = combo + " HITS"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); }
+    eHP = Math.max(0, eHP - n); anim(enemy, "hurt", 180); say(word); ex += 10 * U; spark(); stunT = 0.24; hitstop = Math.max(hitstop, 0.05);
+    pw = Math.min(300, pw + n * 1.5); pwBar();
+    if (Date.now() - last >= 1200) { combo = 0; comboDmg = 0; } combo++; comboDmg += n; last = Date.now();
+    if (combo >= 2) { const c = $("combo"); c.textContent = combo + " HITS / " + comboDmg + " DMG"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); }
     bars(); Shatter.update(1 - eHP / eMax);
     if (eHP === 0) win();
   }
@@ -127,8 +133,9 @@
   function load(n) {
     i = n; const r = rounds[n];
     eMax = eHP = r.hp * 2.5; pHP = PMAX; clearFoe(); M[n].forEach(m => m.ready = 0);
-    $("round").textContent = "Round " + (n + 1) + " / " + rounds.length;
-    $("ename").innerHTML = r.enemy + "<small>" + ABIL[n] + "</small>";
+    $("round").textContent = "ROUND " + (n + 1) + "/" + rounds.length; hitsTaken = 0; tleft = 99; stunT = 0; clearKnives();
+    $("ename").textContent = r.enemy; $("eabil").textContent = ABIL[n]; $("eface").src = "assets/px/face_" + ENEMIES[n].folder + ".png";
+    $("pwins").innerHTML = rounds.map((_, k) => "<s class='" + (k < n ? "on" : "") + "'></s>").join(""); pwBar();
     $("enemy").className = "actor";
     if (Foe) Foe.stop();
     Foe = makeSprite("enemy", ENEMIES[n].folder, ENEMIES[n].defs); Foe.play("idle");
@@ -138,13 +145,15 @@
     px = W * 0.05; ex = W - ew() - W * 0.05;
   }
   function begin(n) {
-    load(n); busy = true; banner("ROUND " + (n + 1) + ": " + rounds[n].enemy);
-    setTimeout(() => { busy = false; wait = 1200; }, 1400);
+    load(n); busy = true; banner("ROUND " + (n + 1));
+    setTimeout(() => banner("FIGHT!"), 1000);
+    setTimeout(() => { busy = false; wait = 1200; tleft = 99; }, 1700);
   }
   function win() {
-    busy = true; clearFoe(); anim(stage, "shake", 500); say("DEFEATED", "good");
-    setTimeout(() => enemy.classList.add("flee"), 600);
-    setTimeout(() => i < rounds.length - 1 ? begin(i + 1) : showCV(), 3000);
+    busy = true; clearFoe(); clearKnives(); slow = 0.25; hitstop = 0.15; banner("K.O."); anim(stage, "shake", 500);
+    setTimeout(() => { slow = 1; banner(hitsTaken === 0 ? "PERFECT!" : "YOU WIN"); }, 1500);
+    setTimeout(() => enemy.classList.add("flee"), 1900);
+    setTimeout(() => i < rounds.length - 1 ? begin(i + 1) : showCV(), 4200);
   }
   function showCV() {
     busy = true; stage.hidden = true;
@@ -155,7 +164,7 @@
   }
 
   // ---------- player actions ----------
-  const can = () => !busy && !frozenP && !blocking;
+  const can = () => !busy && !frozenP && !blocking && !supering;
   function punch() { if (!can() || Date.now() < cdP) return; cdP = Date.now() + 260; Sprite.play("punch"); hitE(6, "ORA!", 300); }
   function barrage() {
     if (!can() || Date.now() < cdX) return; cdX = Date.now() + 1500;
@@ -165,8 +174,22 @@
   function stopTime() {
     if (!can() || Date.now() < cdC) return; cdC = Date.now() + 8000;
     stopped = true; Sprite.play("stop"); stage.classList.add("stopped"); say("ZA WARUDO!", "good"); anim($("bc"), "cool", 8000);
-    setTimeout(() => { stopped = false; Sprite.play("idle"); stage.classList.remove("stopped"); say("Time moves again", "good"); }, 3000);
+    stopT = setTimeout(() => { stopped = false; Sprite.play("idle"); stage.classList.remove("stopped"); say("Time moves again", "good"); }, 3000);
   }
+  function knife() {
+    if (busy || frozenP || supering || Date.now() < cdK) return; cdK = Date.now() + 800;
+    Sprite.play("punch"); say("KNIFE!", "good");
+    const el = document.createElement("img"); el.src = "assets/px/knife.png"; el.className = "knife"; el.style.bottom = "calc(12% + " + 130 * U + "px)";
+    $("fx").appendChild(el); knives.push({ el, x: px + stand.offsetWidth * 0.8, v: 1100 * U });
+  }
+  function superMove() {
+    if (!can() || pw < 100) return; pw -= 100; pwBar(); supering = stopped = true; clearTimeout(stopT);
+    Sprite.play("stop"); stage.classList.add("stopped", "superfx"); banner("THE WORLD!"); say("ZA WARUDO!!", "good");
+    setTimeout(() => { px = ec() - 150 * U - stand.offsetWidth * 0.4; Sprite.play("barrage"); for (let k = 0; k < 14; k++) setTimeout(() => hitE(4, "ORA!", 99999), k * 80); }, 900);
+    setTimeout(() => { stopped = supering = false; Sprite.play("idle"); stage.classList.remove("stopped", "superfx"); say("Time moves again", "good"); }, 900 + 14 * 80 + 500);
+  }
+  function dashP(dir) { if (!can() || Date.now() < cdD) return; cdD = Date.now() + 500; pdash = 0.18; pdir = dir; }
+  const cmd = seq => { const n = performance.now(); return buf.filter(e => n - e.t < 450).map(e => e.k).join("").endsWith(seq); };
   function jump() {
     if (!can() || jumping) return; jumping = true;
     stand.style.translate = "0 " + -170 * U + "px"; Sprite.play("jump");
@@ -176,15 +199,24 @@
 
   // ---------- main loop ----------
   function loop(ts) {
-    const dt = Math.min(0.05, ((ts - lt) || 16) / 1000); lt = ts;
-    if (!busy) {
+    let dt = Math.min(0.05, ((ts - lt) || 16) / 1000); lt = ts;
+    if (hitstop > 0) { hitstop -= dt; dt = 0; } else dt *= slow;
+    if (!busy && dt > 0) {
       blocking = !!(keys.s || keys.arrowdown) && !jumping && !frozenP;
       if (blocking !== wasB) { wasB = blocking; stand.classList.toggle("block", blocking); Sprite.play(blocking ? "guard" : "idle"); }
       if (!blocking && !frozenP && !rooted) px += ((keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0)) * 330 * U * dt;
+      if (pdash > 0) { px += pdir * 950 * U * dt; pdash -= dt; }
+      if (!stopped && !supering) { tleft -= dt; if (tleft <= 0) ko("TIME UP! Try again"); }
       if (!stopped) {
         gt += dt * 1000;
+        knives = knives.filter(k => {
+          k.x += k.v * dt; k.el.style.left = k.x + "px";
+          if (k.x > ec() - 60 * U) { hitE(6, "KNIFE!", 99999); k.el.remove(); return false; }
+          if (k.x > W + 80) { k.el.remove(); return false; }
+          return true;
+        });
         const due = acts.filter(a => a.at <= gt); acts = acts.filter(a => a.at > gt); due.forEach(a => a.fn());
-        ai(dt);
+        if (stunT > 0) stunT -= dt; else ai(dt);
         if (dashT > 0) { ex += dashV * dt; dashT -= dt * 1000; }
         shots = shots.filter(s => {
           s.x -= s.v * dt; s.el.style.left = s.x + "px";
@@ -198,18 +230,24 @@
     px = Math.max(10, Math.min(px, W - stand.offsetWidth * 0.6));
     ex = Math.max(pc() + 90 * U - ew() * 0.5, Math.min(ex, W - ew() - 10));
     stand.style.left = px + "px"; enemy.style.left = ex + "px"; enemy.style.right = "auto";
+    $("sh1").style.cssText = "left:" + (pc() - 70 * U) + "px;width:" + 140 * U + "px;opacity:" + (jumping ? 0.4 : 1);
+    $("sh2").style.cssText = "left:" + (ec() - 90 * U) + "px;width:" + 180 * U + "px";
+    $("timer").textContent = Math.max(0, Math.ceil(tleft));
     requestAnimationFrame(loop);
   }
 
   // ---------- input ----------
-  $("bz").onclick = punch; $("bx").onclick = barrage; $("bc").onclick = stopTime; $("skip").onclick = showCV;
+  $("bk").onclick = knife; $("bs").onclick = superMove; $("bz").onclick = punch; $("bx").onclick = barrage; $("bc").onclick = stopTime; $("skip").onclick = showCV;
   $("start").onclick = () => { $("intro").hidden = true; begin(0); };
   addEventListener("keydown", e => {
     const k = e.key.toLowerCase();
     if (k.startsWith("arrow") || k === " ") e.preventDefault();
     keys[k] = true;
     if (e.repeat) return;
-    if (k === "z") punch(); else if (k === "x") barrage(); else if (k === "c") stopTime();
+    if (k.length === 1 && "sdzx".includes(k)) { buf.push({ k, t: performance.now() }); if (buf.length > 8) buf.shift(); }
+    const dirk = k === "a" || k === "arrowleft" ? -1 : k === "d" || k === "arrowright" ? 1 : 0;
+    if (dirk) { const n = performance.now(); if (tap[k] && n - tap[k] < 250) dashP(dirk); tap[k] = n; }
+    if (k === "v") superMove(); else if (k === "z" && cmd("sdz")) knife(); else if (k === "z") punch(); else if (k === "x") barrage(); else if (k === "c") stopTime();
     else if (k === "w" || k === "arrowup") jump();
   });
   addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
