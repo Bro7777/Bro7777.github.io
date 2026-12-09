@@ -43,7 +43,7 @@
   }
   function dash(dxU, ms) {
     dashV = dxU * U / (ms / 1000); dashT = ms;
-    if (Foe && Foe.has("dash")) Foe.play("dash", true);
+    if (Foe && Foe.has("dash") && !["punch", "thrust", "flurry", "palm", "barrage", "finger", "armor", "hurricane", "bind"].includes(Foe.current())) Foe.play("dash", true);
   }
   const toward = () => -Math.max(0, dist() / U - 150);
   function beam(color) {

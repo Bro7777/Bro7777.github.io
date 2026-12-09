@@ -84,7 +84,7 @@ const ENEMIES = [
     defs: {
       idle:    { n: 20, fps: 12, loop: 1 },
       walk:    { n: 8,  fps: 13, loop: 1 },
-      dash:    { n: 3,  fps: 12, hold: 1 },
+      dash:    { n: 3,  fps: 12 },
       hurt:    { n: 6,  fps: 16 },
       ko:      { n: 10, fps: 12, hold: 1 },
       punch:   { n: 6,  fps: 20 },
