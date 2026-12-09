@@ -5,48 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Aydin Mammadov</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="js/tailwind-config.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="flex min-h-screen flex-col bg-night font-body text-lg leading-relaxed text-[#f3ead3]">
 <header id="site-header"></header>
-<main>
-<h1>Projects</h1><div class="cards">
-  <article class="card">
-    <img src="assets/project1.svg" alt="Screenshot of my bio page">
-    <div>
-      <h2>Project 1: Bio page</h2>
-      <p>My first web page: who I am, in plain HTML and CSS. It looked fine on my laptop and broken on my phone, so I rebuilt the layout three times with flexbox until it held together.</p>
-      <p><b>Learned:</b> test on a real phone early.</p>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>Flexbox</span></div>
-    </div>
-  </article>
-  <article class="card">
-    <img src="assets/project2.svg" alt="Screenshot of my Hour of Code maze game">
-    <div>
-      <h2>Project 2: Hour of Code</h2>
-      <p>A short maze game built in Scratch. I ran it live for 20 classmates and half of them got stuck on level two, which told me my instructions were worse than my code.</p>
-      <p><b>Learned:</b> explaining something is a different skill from building it.</p>
-      <div class="tags"><span>Scratch</span><span>Game design</span><span>Teaching</span></div>
-    </div>
-  </article>
-  <article class="card">
-    <img src="assets/project3.svg" alt="Mockup of my line-following robot project">
-    <div>
-      <h2>Project 3: Robotics</h2>
-      <p>A line-following robot on Arduino. It spun in circles for two days until I noticed I had swapped the left and right sensor wires.</p>
-      <p><b>Learned:</b> check the hardware before rewriting the code.</p>
-      <div class="tags"><span>Arduino</span><span>C++</span><span>Sensors</span></div>
-    </div>
-  </article>
-  <article class="card">
-    <img src="assets/project4.svg" alt="Screenshot of the Stand Battle CV game">
-    <div>
-      <h2>Stand Battle CV</h2>
-      <p>My resume as a three-round boss fight. Each win shatters the background into shards and reveals part of my CV. Plain JavaScript, with all art drawn as SVG and CSS. <a href='game.html'>Play it</a>.</p>
-      <p><b>Learned:</b> animation timing is mostly trial and error.</p>
-      <div class="tags"><span>JavaScript</span><span>SVG</span><span>Animation</span></div>
-    </div>
-  </article>
+<main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
+<h1 class="font-display text-6xl leading-none tracking-wider text-gold drop-shadow-[4px_4px_0_#c8203f] md:text-8xl">Projects</h1><div class="mt-10 grid gap-8">
+<article class="grid gap-6 border-l-8 border-gold bg-panel p-5 transition hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_#c8203f] md:grid-cols-[320px_1fr]">
+  <img src="assets/project1.svg" alt="Screenshot of my bio page" class="w-full rounded-md ring-1 ring-white/10">
+  <div>
+    <h2 class="font-display text-4xl tracking-wider text-gold">Project 1: Bio page</h2>
+    <p class="mt-2">My first web page: who I am, in plain HTML and CSS. It looked fine on my laptop and broken on my phone, so I rebuilt the layout three times until it held together.</p>
+    <p class="mt-2"><b>Learned:</b> test on a real phone early.</p>
+    <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">HTML</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">CSS</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Flexbox</span></div>
+  </div>
+</article>
+<article class="grid gap-6 border-l-8 border-gold bg-panel p-5 transition hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_#c8203f] md:grid-cols-[320px_1fr]">
+  <img src="assets/project2.svg" alt="Screenshot of my Hour of Code maze game" class="w-full rounded-md ring-1 ring-white/10">
+  <div>
+    <h2 class="font-display text-4xl tracking-wider text-gold">Project 2: Hour of Code</h2>
+    <p class="mt-2">A short maze game built in Scratch. I ran it live for 20 classmates and half of them got stuck on level two, which told me my instructions were worse than my code.</p>
+    <p class="mt-2"><b>Learned:</b> explaining something is a different skill from building it.</p>
+    <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Scratch</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Game-design</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Teaching</span></div>
+  </div>
+</article>
+<article class="grid gap-6 border-l-8 border-gold bg-panel p-5 transition hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_#c8203f] md:grid-cols-[320px_1fr]">
+  <img src="assets/project3.svg" alt="Mockup of my line-following robot project" class="w-full rounded-md ring-1 ring-white/10">
+  <div>
+    <h2 class="font-display text-4xl tracking-wider text-gold">Project 3: Robotics</h2>
+    <p class="mt-2">A line-following robot on Arduino. It spun in circles for two days until I noticed I had swapped the left and right sensor wires.</p>
+    <p class="mt-2"><b>Learned:</b> check the hardware before rewriting the code.</p>
+    <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Arduino</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">C++</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Sensors</span></div>
+  </div>
+</article>
+<article class="grid gap-6 border-l-8 border-gold bg-panel p-5 transition hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_#c8203f] md:grid-cols-[320px_1fr]">
+  <img src="assets/project4.svg" alt="Screenshot of the Stand Battle CV game" class="w-full rounded-md ring-1 ring-white/10">
+  <div>
+    <h2 class="font-display text-4xl tracking-wider text-gold">Stand Battle CV</h2>
+    <p class="mt-2">My resume as a three-round boss fight. Each win shatters the background into shards and reveals part of my CV. Plain JavaScript, with all art drawn as SVG and CSS. <a class='text-gold underline' href='game.html'>Play it</a>.</p>
+    <p class="mt-2"><b>Learned:</b> animation timing is mostly trial and error.</p>
+    <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">JavaScript</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">SVG</span>
+<span class="rounded-full border-2 border-gold px-3 py-0.5 text-sm">Animation</span></div>
+  </div>
+</article>
 </div>
 </main>
 <footer id="site-footer"></footer>
