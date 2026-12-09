@@ -131,3 +131,5 @@ kbd { font-size:1.1rem; padding:.1rem .6rem; border:2px solid var(--gold); borde
 #tbc img { display:block; width:100%; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #f2c230aa); transition:transform .15s, filter .15s; }
 #tbc:hover img, #tbc:focus-visible img { transform:scale(1.06); filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px #f2c230); }
 @keyframes tbcIn { from { transform:translateX(120%); opacity:0; } to { transform:none; opacity:1; } }
+
+#enemy.vanish { opacity:0; filter:brightness(2) blur(3px); transition:opacity .45s ease-out, filter .45s ease-out; pointer-events:none; }

@@ -205,6 +205,7 @@
     if (hasKO) Foe.play("ko", true);
     setTimeout(() => { slow = 1; banner(hitsTaken === 0 ? "PERFECT!" : "YOU WIN"); }, 1500);
     if (!hasKO) setTimeout(() => enemy.classList.add("flee"), 1900);
+    if (hasKO) setTimeout(() => enemy.classList.add("vanish"), 2000);   // defeated stand fades away before the button appears
     setTimeout(() => { autoMove = W * 0.05; }, 2600);     // The World returns to the left side, then the button appears
   }
   function showCV() {
