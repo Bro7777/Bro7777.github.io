@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand Battle CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<main id="stage">
+  <section id="teaser" aria-live="polite"></section>
+  <div id="shards" aria-hidden="true"></div>
+  <div id="hud">
+    <div class="bar"><span>THE WORLD</span><i><b id="pbar"></b></i></div>
+    <div id="round"></div>
+    <div class="bar r"><span id="ename">...</span><i><b id="ebar"></b></i></div>
+  </div>
+  <div id="banner"></div>
+
+  <svg id="stand" class="actor" viewBox="0 0 200 400" aria-hidden="true">
+    <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#c78a12"/></linearGradient></defs>
+    <g fill="url(#gd)" stroke="#7a4a05" stroke-width="3" stroke-linejoin="round">
+      <rect x="62" y="270" width="32" height="120" rx="10"/><rect x="106" y="270" width="32" height="120" rx="10"/>
+      <path d="M45 125 Q100 95 155 125 L148 285 L52 285Z"/>
+      <path class="arm-l" d="M45 125 L18 200 L40 215 L62 150Z"/>
+      <g class="arm-r"><path d="M155 125 L192 168 L170 188 L138 150Z"/><rect x="170" y="150" width="30" height="30" rx="8"/></g>
+      <ellipse cx="100" cy="68" rx="32" ry="40"/>
+      <path d="M66 52 Q100 22 134 52 L134 66 Q100 52 66 66Z" fill="#b3203a"/>
+    </g>
+    <path d="M82 74 L94 78 M118 74 L106 78" stroke="#3a2200" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="170" r="14" fill="#b3203a" stroke="#7a4a05" stroke-width="3"/>
+  </svg>
+
+  <svg id="enemy" class="actor" viewBox="0 0 200 400" aria-hidden="true">
+    <g stroke="#0a0716" stroke-width="3" stroke-linejoin="round">
+      <path d="M20 400 L40 130 Q100 90 160 130 L180 400Z" fill="var(--ec)"/>
+      <path d="M30 140 L0 100 L50 120Z M170 140 L200 100 L150 120Z" fill="var(--ec)"/>
+      <path d="M60 110 Q60 30 100 25 Q140 30 140 110 Q100 135 60 110Z" fill="#1a1428"/>
+    </g>
+    <path d="M72 78 L92 88 L72 92Z M128 78 L108 88 L128 92Z" fill="#ff3b5c"/>
+    <path d="M80 112 L90 104 L100 112 L110 104 L120 112" stroke="#ff3b5c" stroke-width="3" fill="none"/>
+  </svg>
+  <div id="fx"></div>
+
+  <div id="controls">
+    <button id="bz">Z Punch</button>
+    <button id="bx">X Barrage</button>
+    <button id="bc">C Time Stop</button>
+    <a id="back" href="index.html">Back to site</a>
+    <button id="skip" class="ghost">Skip fight, show CV</button>
+  </div>
+
+  <div id="intro">
+    <h1>Stand Battle</h1>
+    <p>Three enemies stand between you and my CV. Shatter the wall behind each one with your stand, <b>The World</b>.</p>
+    <p class="keys"><kbd>Z</kbd> punch &nbsp; <kbd>X</kbd> barrage &nbsp; <kbd>C</kbd> time stop</p>
+    <button id="start">Begin the fight</button>
+  </div>
+</main>
+<article id="cv" hidden></article>
+<script src="js/cv-data.js"></script>
+<script src="js/shatter.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
