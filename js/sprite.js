@@ -5,11 +5,12 @@ function makeSprite(id, folder, defs) {
   let cur = "idle", frame = 0, acc = 0, stopped = false;
 
   function play(a, force) {
-    if (!defs[a]) return;
-    if (!force && cur === a && !stopped) return;
+    if (!defs[a]) return false;
+    if (!force && cur === a && !stopped) return true;
     cur = a; frame = 0; acc = 0; stopped = false;
     const el = document.getElementById(id);
     if (el) el.src = src(a, 0);
+    return true;
   }
 
   function tick(dt) {
@@ -41,6 +42,7 @@ function makeSprite(id, folder, defs) {
   return {
     play,
     tick,
+    has: a => !!defs[a],
     current: () => cur,
     isDone: () => stopped,
     stop: () => { stopped = true; }
@@ -62,9 +64,46 @@ const Sprite = makeSprite("stand", "world", {
   guard:   { n: 3,  fps: 14, hold: 1 }
 });
 
-// One enemy stand per round
+// One enemy stand per round — all 3 enemies upgraded
 const ENEMIES = [
-  { folder: "silver",   defs: { idle: { n: 12, fps: 10, loop: 1 }, attack: { n: 4, fps: 12 } } },
-  { folder: "platinum", defs: { idle: { n: 20, fps: 12, loop: 1 }, attack: { n: 4, fps: 12 } } },
-  { folder: "red",      defs: { idle: { n: 9, fps: 10, loop: 1 },  attack: { n: 6, fps: 14 } } }
+  {
+    folder: "silver",
+    defs: {
+      idle:   { n: 12, fps: 10, loop: 1 },
+      walk:   { n: 6,  fps: 12, loop: 1 },
+      dash:   { n: 5,  fps: 16 },
+      hurt:   { n: 6,  fps: 16 },
+      ko:     { n: 11, fps: 12, hold: 1 },
+      thrust: { n: 6,  fps: 18 },
+      flurry: { n: 12, fps: 24 },
+      armor:  { n: 8,  fps: 14 }
+    }
+  },
+  {
+    folder: "platinum",
+    defs: {
+      idle:    { n: 20, fps: 12, loop: 1 },
+      walk:    { n: 8,  fps: 13, loop: 1 },
+      dash:    { n: 3,  fps: 12, hold: 1 },
+      hurt:    { n: 6,  fps: 16 },
+      ko:      { n: 10, fps: 12, hold: 1 },
+      punch:   { n: 6,  fps: 20 },
+      finger:  { n: 7,  fps: 18 },
+      barrage: { n: 12, fps: 24 },
+      stop:    { n: 8,  fps: 12, hold: 1 }
+    }
+  },
+  {
+    folder: "red",
+    defs: {
+      idle:      { n: 9,  fps: 10, loop: 1 },
+      walk:      { n: 8,  fps: 12, loop: 1 },
+      dash:      { n: 6,  fps: 16 },
+      hurt:      { n: 6,  fps: 16 },
+      ko:        { n: 9,  fps: 12, hold: 1 },
+      palm:      { n: 6,  fps: 18 },
+      hurricane: { n: 10, fps: 16 },
+      bind:      { n: 9,  fps: 16 }
+    }
+  }
 ];

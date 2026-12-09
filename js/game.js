@@ -41,7 +41,10 @@
     if (Math.abs(dist()) <= reach * U && !(jumping && !o.air)) { hurtP(dmg, o); return true; }
     return false;
   }
-  function dash(dxU, ms) { dashV = dxU * U / (ms / 1000); dashT = ms; }
+  function dash(dxU, ms) {
+    dashV = dxU * U / (ms / 1000); dashT = ms;
+    if (Foe && Foe.has("dash")) Foe.play("dash", true);
+  }
   const toward = () => -Math.max(0, dist() / U - 150);
   function beam(color) {
     const b = document.createElement("div"); b.className = "beam";
@@ -53,31 +56,36 @@
     el.style.bottom = "calc(12% + " + 60 * U + "px)"; $("fx").appendChild(el);
     shots.push({ el, x: ex, v: 640 * U, dmg });
   }
-  const atk = () => { Foe.play("attack", true); anim(enemy, "strike", 180); };
+  const atk = (name = "attack") => {
+    if (!Foe) return;
+    if (!Foe.play(name, true)) Foe.play("attack", true);
+    anim(enemy, "strike", 180);
+  };
   const M = [
     [ // Silver Chariot
-      { name: "Rapier Thrust", w: 4, min: 0, max: 480, wind: 420, run() { atk(); dash(toward(), 160); sched(160, () => strike(7, 330)); endMove(520); } },
-      { name: "Rapier Flurry", w: 3, min: 0, max: 360, wind: 380, run() { for (let k = 0; k < 5; k++) sched(k * 110, () => { atk(); strike(3, 380); }); endMove(1000); } },
-      { name: "Armor Off", w: 2, min: 0, max: 9999, wind: 650, cd: 14000, run() { fast = true; enemy.classList.add("fast"); say("Speed up!", "good"); sched(7000, () => { fast = false; enemy.classList.remove("fast"); }); endMove(300); } },
+      { name: "Rapier Thrust", w: 4, min: 0, max: 480, wind: 420, run() { atk("thrust"); dash(toward(), 160); sched(160, () => strike(7, 330)); endMove(520); } },
+      { name: "Rapier Flurry", w: 3, min: 0, max: 360, wind: 380, run() { atk("flurry"); for (let k = 0; k < 5; k++) sched(k * 110, () => { anim(enemy, "strike", 90); strike(3, 380); }); endMove(1000); } },
+      { name: "Armor Off", w: 2, min: 0, max: 9999, wind: 650, cd: 14000, run() { Foe.play("armor", true); fast = true; enemy.classList.add("fast"); say("Speed up!", "good"); sched(7000, () => { fast = false; enemy.classList.remove("fast"); }); endMove(450); } },
       { name: "Back Hop", w: 2, min: 0, max: 240, wind: 150, quiet: 1, run() { dash(260, 260); endMove(300); } }
     ],
     [ // Star Platinum
-      { name: "Star Punch", w: 4, min: 0, max: 430, wind: 380, run() { atk(); dash(toward(), 150); sched(150, () => strike(9, 330)); endMove(550); } },
-      { name: "ORA ORA ORA", w: 3, min: 0, max: 360, wind: 520, run() { for (let k = 0; k < 8; k++) sched(k * 85, () => { atk(); strike(2, 380); }); endMove(1100); } },
-      { name: "Star Finger", w: 3, min: 380, max: 9999, wind: 650, run() { atk(); beam(); strike(9, 99999); endMove(700); } },
+      { name: "Star Punch", w: 4, min: 0, max: 430, wind: 380, run() { atk("punch"); dash(toward(), 150); sched(150, () => strike(9, 330)); endMove(550); } },
+      { name: "ORA ORA ORA", w: 3, min: 0, max: 360, wind: 520, run() { atk("barrage"); for (let k = 0; k < 8; k++) sched(k * 85, () => { anim(enemy, "strike", 90); strike(2, 380); }); endMove(1100); } },
+      { name: "Star Finger", w: 3, min: 380, max: 9999, wind: 650, run() { atk("finger"); sched(120, () => { beam(); strike(9, 99999); }); endMove(700); } },
       { name: "ZA WARUDO", w: 2, min: 0, max: 9999, wind: 900, cd: 13000, run() {
-          stage.classList.add("foestop"); frozenP = true;
+          stage.classList.add("foestop"); frozenP = true; Foe.play("stop", true);
           sched(900, () => dash(toward(), 120));
-          for (let k = 0; k < 3; k++) sched(1050 + k * 130, () => { atk(); strike(4, 400, { unb: 1, air: 1 }); });
-          sched(1700, () => { frozenP = false; stage.classList.remove("foestop"); say("Time resumes", "good"); });
+          sched(1040, () => atk("barrage"));
+          for (let k = 0; k < 3; k++) sched(1050 + k * 130, () => { anim(enemy, "strike", 100); strike(4, 400, { unb: 1, air: 1 }); });
+          sched(1700, () => { frozenP = false; stage.classList.remove("foestop"); Foe.play("idle", true); say("Time resumes", "good"); });
           endMove(2400); } }
     ],
     [ // Magician's Red
-      { name: "Fire Palm", w: 3, min: 0, max: 300, wind: 350, run() { atk(); sched(120, () => strike(7, 340)); endMove(500); } },
-      { name: "Flame Dash", w: 3, min: 300, max: 9999, wind: 520, run() { atk(); dash(toward(), 380); sched(260, () => strike(9, 330)); endMove(900); } },
-      { name: "Crossfire Hurricane", w: 4, min: 250, max: 9999, wind: 480, run() { atk(); for (let k = 0; k < 3; k++) sched(k * 320, () => shoot(5)); endMove(1300); } },
+      { name: "Fire Palm", w: 3, min: 0, max: 300, wind: 350, run() { atk("palm"); sched(120, () => strike(7, 340)); endMove(500); } },
+      { name: "Flame Dash", w: 3, min: 300, max: 9999, wind: 520, run() { dash(toward(), 380); sched(260, () => strike(9, 330)); endMove(900); } },
+      { name: "Crossfire Hurricane", w: 4, min: 250, max: 9999, wind: 480, run() { atk("hurricane"); for (let k = 0; k < 3; k++) sched(k * 320, () => shoot(5)); endMove(1300); } },
       { name: "Red Bind", w: 2, min: 0, max: 600, wind: 720, cd: 11000, run() {
-          atk(); beam("#ff5a2a");
+          atk("bind"); beam("#ff5a2a");
           if (!jumping) {
             if (blocking) say("BLOCKED", "good");
             else { rooted = true; say("BOUND!", "warn"); for (let k = 0; k < 3; k++) sched(300 + k * 500, () => hurtP(3, { unb: 1, air: 1 })); sched(1300, () => { rooted = false; }); }
@@ -104,7 +112,12 @@
   function ai(dt) {
     if (acting) return;
     const d = dist() / U, spd = (fast ? 330 : 190) * U;
-    if (d > PREF[i] + 70) ex -= spd * dt; else if (d < PREF[i] - 120) ex += spd * 0.7 * dt;
+    let moving = false;
+    if (d > PREF[i] + 70) { ex -= spd * dt; moving = true; }
+    else if (d < PREF[i] - 120) { ex += spd * 0.7 * dt; moving = true; }
+    if (Foe && Foe.has("walk") && !["punch", "barrage", "finger", "stop", "thrust", "flurry", "armor", "palm", "hurricane", "bind", "hurt", "ko", "dash"].includes(Foe.current())) {
+      Foe.play(moving ? "walk" : "idle");
+    }
     wait -= dt * 1000; if (wait <= 0) choose();
   }
 
@@ -122,14 +135,16 @@
     Sprite.play("ko", true); say(msg || "K.O.! Try again", "warn");
     setTimeout(() => {
       tleft = 99; pHP = PMAX; eHP = Math.min(eMax, eHP + eMax * 0.25); wait = 1400; acting = false; busy = false;
-      px = W * 0.05; ex = W - ew() - W * 0.05; Sprite.play("idle", true); bars(); Shatter.update(1 - eHP / eMax);
+      px = W * 0.05; ex = W - ew() - W * 0.05; Sprite.play("idle", true); if (Foe) Foe.play("idle", true); bars(); Shatter.update(1 - eHP / eMax);
     }, 950);
   }
   function hitE(n, word, reach) {
     if (busy) return;
     if (Math.abs(dist()) > reach * U) { say("miss", "miss"); return; }
-    if (winding) { clearFoe(); wait = 900; n = Math.round(n * 1.5); say("COUNTER!", "good"); }
+    const countered = winding;
+    if (countered) { clearFoe(); wait = 900; n = Math.round(n * 1.5); say("COUNTER!", "good"); }
     eHP = Math.max(0, eHP - n); anim(enemy, "hurt", 180); say(word); ex += 10 * U; spark(); stunT = 0.24; hitstop = Math.max(hitstop, 0.05);
+    if (eHP > 0 && Foe && Foe.has("hurt") && (!acting || countered)) Foe.play("hurt", true);
     pw = Math.min(300, pw + n * 1.5); pwBar();
     if (Date.now() - last >= 1200) { combo = 0; comboDmg = 0; } combo++; comboDmg += n; last = Date.now();
     if (combo >= 2) { const c = $("combo"); c.textContent = combo + " HITS / " + comboDmg + " DMG"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); }
@@ -163,8 +178,10 @@
   function win() {
     busy = true; clearPTimers(); clearFoe(); clearKnives(); stopped = false; stage.classList.remove("stopped", "superfx");
     slow = 0.25; hitstop = 0.15; banner("K.O."); anim(stage, "shake", 500);
+    const hasKO = Foe && Foe.has("ko");
+    if (hasKO) Foe.play("ko", true);
     setTimeout(() => { slow = 1; banner(hitsTaken === 0 ? "PERFECT!" : "YOU WIN"); }, 1500);
-    setTimeout(() => enemy.classList.add("flee"), 1900);
+    if (!hasKO) setTimeout(() => enemy.classList.add("flee"), 1900);
     setTimeout(() => i < rounds.length - 1 ? begin(i + 1) : showCV(), 4200);
   }
   function showCV() {
