@@ -14,7 +14,7 @@ Static portfolio site (HTML, CSS, JavaScript) hosted on GitHub Pages.
 - `js/cv-data.js`: CV content for the game; `js/shatter.js`: shard effect; `js/game.js`: rounds, attacks, Time Stop
 - `assets/`: images
 
-Game controls: Z punch, X barrage, C Time Stop. All game visuals are original CSS shapes.
+Game controls: A/D move, W jump, S block, Z punch, X barrage, C Time Stop (or the on-screen buttons). Hit enemies while they charge for a counter.
 
 ## Credits
-The World sprite frames in `assets/world/` come from Capcom's *JoJo's Bizarre Adventure* arcade game (community sprite rip). They are used as a fan homage and are not my own artwork. Everything else (code, enemies, backgrounds, layout) is original.
+The stand sprite frames (`assets/world/`, `silver/`, `platinum/`, `red/`) come from Capcom's *JoJo's Bizarre Adventure* arcade game (community sprite rip). They are used as a fan homage and are not my own artwork. Everything else (code, backgrounds, layout) is original.

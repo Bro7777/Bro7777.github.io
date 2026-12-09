@@ -21,18 +21,11 @@
 
   <img id="stand" class="actor" src="assets/world/idle_00.png" alt="">
 
-  <svg id="enemy" class="actor" viewBox="0 0 200 400" aria-hidden="true">
-    <g stroke="#0a0716" stroke-width="3" stroke-linejoin="round">
-      <path d="M20 400 L40 130 Q100 90 160 130 L180 400Z" fill="var(--ec)"/>
-      <path d="M30 140 L0 100 L50 120Z M170 140 L200 100 L150 120Z" fill="var(--ec)"/>
-      <path d="M60 110 Q60 30 100 25 Q140 30 140 110 Q100 135 60 110Z" fill="#1a1428"/>
-    </g>
-    <path d="M72 78 L92 88 L72 92Z M128 78 L108 88 L128 92Z" fill="#ff3b5c"/>
-    <path d="M80 112 L90 104 L100 112 L110 104 L120 112" stroke="#ff3b5c" stroke-width="3" fill="none"/>
-  </svg>
+  <img id="enemy" class="actor" src="assets/silver/idle_00.png" alt="">
   <div id="fx"></div>
 
   <div id="controls">
+    <span id="pad"><button data-k="a">&#9664;</button><button data-k="d">&#9654;</button><button data-k="w">Jump</button><button data-k="s">Block</button></span>
     <button id="bz">Z Punch</button>
     <button id="bx">X Barrage</button>
     <button id="bc">C Time Stop</button>
@@ -43,9 +36,11 @@
   <div id="intro">
     <h1>Stand Battle</h1>
     <p>Three enemies stand between you and my CV. Shatter the wall behind each one with your stand, <b>The World</b>.</p>
+    <p class="keys"><kbd>A</kbd><kbd>D</kbd> move &nbsp; <kbd>W</kbd> jump &nbsp; <kbd>S</kbd> hold to block</p>
     <p class="keys"><kbd>Z</kbd> punch &nbsp; <kbd>X</kbd> barrage &nbsp; <kbd>C</kbd> time stop</p>
+    <p>Each enemy has its own moves and a special ability. Hit them while they charge to land a counter, jump over projectiles, and block to take less damage.</p>
     <button id="start">Begin the fight</button>
-    <p class="credit">The World sprites: Capcom, <i>JoJo's Bizarre Adventure</i> arcade game (fan homage, not my own artwork).</p>
+    <p class="credit">Stand sprites: Capcom, <i>JoJo's Bizarre Adventure</i> arcade game and the enemy stands Silver Chariot, Star Platinum and Magician's Red (fan homage, not my own artwork).</p>
   </div>
 </main>
 <article id="cv" hidden></article>
