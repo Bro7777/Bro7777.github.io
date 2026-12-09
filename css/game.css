@@ -120,3 +120,7 @@ kbd { font-size:1.1rem; padding:.1rem .6rem; border:2px solid var(--gold); borde
 #controls button, #controls #back { font-size:.95rem; padding:.4rem .8rem; }
 @media (hover:hover) and (pointer:fine) { #pad { display:none; } }
 #power { bottom:4.6rem; }
+
+/* Time Stop gears effect */
+.time-gears { position:absolute; width:280px; margin-left:-140px; image-rendering:pixelated; pointer-events:none; z-index:4; animation:gears .75s ease-out forwards; }
+@keyframes gears { 0% { transform:scale(.4) rotate(0deg); opacity:0; } 30% { opacity:.95; } 100% { transform:scale(1.6) rotate(45deg); opacity:0; } }
