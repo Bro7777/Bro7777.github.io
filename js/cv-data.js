@@ -4,7 +4,7 @@ const CV = {
   tagline: "First-year IT student in Baku. Informatics olympiad competitor, co-founder of Olimpedia, and a volunteer who teaches kids to code.",
   rounds: [
     { enemy: "Silver Chariot", hp: 60, rate: 2800, dmg: 5, title: "Education",
-      html: "<li><b>ADA University</b>, BS in Information Technology, Sep 2026 to Jun 2030</li>" +
+      html: "<li><b>ADA University</b>, BS in Information Technology, Sep 2026 to present</li>" +
             "<li><b>TDV Baku Turkish Lyceum</b>, 2020 to 2026. GPA 5.0 / 5.0, Special High School Diploma (Gold Medal)</li>" +
             "<li><b>Honor Certificate</b> (Təqdirname) awarded every year for academic performance</li>" +
             "<li><b>Golden Badge</b> for Special Achievements in Education, 2026</li>" },
@@ -14,7 +14,7 @@ const CV = {
             "<li><b>Olimpedia:</b> co-founder and developer of an olympiad results archive (Django, Next.js)</li>" +
             "<li><b>Skills:</b> Python, C++, Java, SQL, HTML, CSS, Django</li>" },
     { enemy: "Magician's Red", hp: 120, rate: 2000, dmg: 7, title: "Activities & Contact",
-      html: "<li><b>Olympiads:</b> NOI Bronze 2025, APIO participant 2024, Azercell Cup Silver 2023, National Physics Competition Gold 2022</li>" +
+      html: "<li><b>Olympiads:</b> ICPC Regional Silver 2026, Republican Olympiad in Informatics Bronze 2025, APIO participant 2024, Azercell Cup Silver 2023, National Physics Competition Gold 2022</li>" +
             "<li><b>Community Manager,</b> &quot;Olimpiadaçılara Dəstək&quot; since Oct 2025</li>" +
             "<li><b>Co-organizer,</b> Hour of Code at Kalbajar District Secondary School No. 37, Nov 2026</li>" +
             "<li><b>Languages:</b> Azerbaijani (native), English (C1), Turkish (fluent)</li>" +

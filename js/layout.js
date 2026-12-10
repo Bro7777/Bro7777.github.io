@@ -12,9 +12,9 @@ document.getElementById("site-header").innerHTML =
     (h === here ? 'border-gold text-gold" aria-current="page"' : 'border-transparent"') + ">" + t + "</a></li>").join("") +
   '<li><a href="' + LINKEDIN + '" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer" class="block transition hover:text-gold">' + LI + "</a></li>" +
   '<li><a href="' + REPO + '" aria-label="GitHub repository" class="block transition hover:text-gold">' + GH + "</a></li></ul></nav>";
+const show = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 document.getElementById("site-footer").innerHTML =
-  '<div class="border-t-4 border-gold bg-black/50 px-6 py-8 text-center text-sm">' +
-  '<p>Built for SITE 1101 with help from an AI assistant.</p>' +
-  '<p class="mt-2"><a class="text-gold underline" href="' + LINKEDIN + '" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a class="text-gold underline" href="' + REPO + '">Source code on GitHub</a></p></div>';
+  '<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-4 border-gold bg-black/50 px-6 py-3 text-sm">' +
+  '<p>&copy; 2026 Oghuz Hasanli</p><p>Built for SITE 1101 with help from an AI assistant.</p></div>';
 document.querySelectorAll("[data-linkedin]").forEach(a => { a.href = LINKEDIN; });
 document.querySelectorAll("[data-github]").forEach(a => { a.href = REPO; });
