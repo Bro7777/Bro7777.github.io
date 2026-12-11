@@ -85,10 +85,10 @@ This game exists so people can read my CV, not to test their fighting skills. So
 │   ├── profile.jpeg          # my photo
 │   ├── profile.svg           # photo replacer
 │   ├── project1.svg          # video player replacer
-│   ├── project2.svg          # video player replacer 
-│   ├── project3.svg          # video player replacer 
-│   ├── project4.svg          
-│   └── project5.svg
+│   ├── project2.svg          
+│   ├── project3.svg           
+│   ├── project4.png          # footage from the project 
+│   └── project5.png          # footage from the game
 ├── css/
 │   ├── game.css              # styles of Stand Battles 
 │   └── style.css             # styles of index, about and projects page
