@@ -4,7 +4,7 @@ This is the website I created for SITE 1101 Project 4.
 
 [Live link](https://bro7777.github.io)
 
-This is a static website built with HTML, CSS and JavaScript, meaning that there is no extra external frameworks, no building steps or any backend server.
+This is a static website built with HTML, CSS and JavaScript, meaning that there is no extra external frameworks, no building steps or any backend server. **It's recommended to visit the site from a laptop or PC**.
 
 
 ## Pages
