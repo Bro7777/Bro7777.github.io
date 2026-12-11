@@ -18,6 +18,6 @@ const CV = {
             "<li><b>Community Manager,</b> &quot;Olimpiadaçılara Dəstək&quot; since Oct 2025</li>" +
             "<li><b>Co-organizer,</b> Hour of Code at Kalbajar District Secondary School No. 37, Nov 2026</li>" +
             "<li><b>Languages:</b> Azerbaijani (native), English (C1), Turkish (fluent)</li>" +
-            "<li><b>Find me:</b> <a href='https://github.com/your-username'>github.com/your-username</a></li>" }
+            "<li><b>Find me:</b> <a href='https://github.com/Bro7777'>github.com/Bro7777</a></li>" }
   ]
 };
